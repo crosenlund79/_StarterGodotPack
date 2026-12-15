@@ -28,7 +28,7 @@ Standing engineering rules; gameplay design remains project-specific. The user a
 
 ## Status reporting (GameDevTracker)
 
-11. **Report results through the tracker when the game has it.** With `.claude/gdt/` in the repository, sessions and commission completion are reported automatically (see the `FrogBox GDT` block in `CLAUDE.md`). Run each real verification through the reporter, so that it records an honest result: headless tests as `bash .claude/gdt/gdt.sh run --kind test -- <test command from the project brief>`, and import or script validation as `--kind check`. Exports are `--kind build`, and only with approval (guideline 4). Never report a result for something you did not run. Reporting is best-effort: if it fails, carry on. Set it up once per game with `tools/tracker.ps1` (see `README.md`).
+11. **Report results through the tracker when the game has it.** With `.claude/gdt/` in the repository, sessions and commission completion are reported automatically (see the `FrogBox GDT` block in `CLAUDE.md`). Run each real verification through the reporter, so that it records an honest result: headless tests as `bash .claude/gdt/gdt.sh run --kind test -- <test command from the project brief>`, and import or script validation as `--kind check`. Exports are `--kind build`, and only with approval (guideline 4). Never report a result for something you did not run. In Claude Code on the web, follow the block's web startup: attach the tracker repository once, then flush; don't retry if attaching isn't possible. Reporting is best-effort: if it fails, carry on. Set it up once per game with `tools/tracker.ps1` (see `README.md`).
 
 ## At the end of each approved task
 

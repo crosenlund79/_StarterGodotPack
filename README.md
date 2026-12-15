@@ -1,4 +1,4 @@
-# Godot / Claude Starter Pack — v1.3
+# Godot / Claude Starter Pack — v1.3.1
 
 Reusable **development instructions and design conventions** for future Godot 4 projects; this is **not a game, a functioning asset loader, or an implemented test framework**. We improve this pack with the user, ChatGPT and Claude before promoting a reviewed version to `main`.
 
@@ -46,6 +46,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/tracker.ps1 -Name "My 
 git add -A; git commit -m "Add FrogBox status reporting"
 ```
 
-Then just start `claude` in the repository. Sessions, test and check results (guideline 11) and commission completion are reported automatically. Each machine needs the `FROGBOX_TRACKER_TOKEN` user environment variable once; without it, work continues and nothing is published. To upgrade, run `tools/tracker.ps1` again after the pin in `tools/gamedevtracker.json` moves. `-Disable` switches reporting off. The script never runs in this starter pack itself (it needs `project.godot`). Each game gets its own tracker identity, so never copy `.claude/gdt/` between games.
+Then just start `claude` in the repository. Sessions, test and check results (guideline 11) and commission completion are reported automatically. Each machine needs the `FROGBOX_TRACKER_TOKEN` user environment variable once; without it, work continues and nothing is published. Claude Code on the web needs no token: on its first turn, Claude attaches the tracker repository once and flushes the queued records (the standard web startup in the `FrogBox GDT` block of `CLAUDE.md`). To upgrade, run `tools/tracker.ps1` again after the pin in `tools/gamedevtracker.json` moves. `-Disable` switches reporting off. The script never runs in this starter pack itself (it needs `project.godot`). Each game gets its own tracker identity, so never copy `.claude/gdt/` between games.
 
 **Operating principle:** Build what's needed. Test it. Preserve what works. Report what was discovered. Then stop.
