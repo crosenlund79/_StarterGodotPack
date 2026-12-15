@@ -1,6 +1,6 @@
 # Global Godot / Claude Development Guidelines
 
-**Version:** 1.2 · **Applies to:** Godot projects developed with Claude.
+**Version:** 1.3 · **Applies to:** Godot projects developed with Claude.
 
 Standing engineering rules; gameplay design remains project-specific. The user alone approves objectives, exceptions and changes to these standards. This version consolidates the original 16 rules without relaxing their intent. Keep this file the **single authoritative source** for these rules; other documents link to it instead of copying them.
 
@@ -25,6 +25,10 @@ Standing engineering rules; gameplay design remains project-specific. The user a
 8. **No mushrooming tasks.** New problems, ideas or enhancements discovered during development go to `docs/BACKLOG.md`; they do not become new tasks automatically. Do not fix unrelated problems without approval.
 9. **Smallest justified change.** No opportunistic refactors, speculative frameworks, premature abstractions or unnecessary scaffolding. Change the minimum needed while respecting module boundaries and working behavior.
 10. **Complexity gate and definition of done.** Define success and relevant checks before work. Necessary subtasks and directly caused regressions are in scope, but if scope, risk or dependencies grow materially, stop and ask before expanding. When the approved outcome works and relevant tests pass, stop; do not add unsolicited polish.
+
+## Status reporting (GameDevTracker)
+
+11. **Report results through the tracker when the game has it.** With `.claude/gdt/` in the repository, sessions and commission completion are reported automatically (see the `FrogBox GDT` block in `CLAUDE.md`). Run each real verification through the reporter, so that it records an honest result: headless tests as `bash .claude/gdt/gdt.sh run --kind test -- <test command from the project brief>`, and import or script validation as `--kind check`. Exports are `--kind build`, and only with approval (guideline 4). Never report a result for something you did not run. Reporting is best-effort: if it fails, carry on. Set it up once per game with `tools/tracker.ps1` (see `README.md`).
 
 ## At the end of each approved task
 

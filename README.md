@@ -1,4 +1,4 @@
-# Godot / Claude Starter Pack — v1.2
+# Godot / Claude Starter Pack — v1.3
 
 Reusable **development instructions and design conventions** for future Godot 4 projects; this is **not a game, a functioning asset loader, or an implemented test framework**. We improve this pack with the user, ChatGPT and Claude before promoting a reviewed version to `main`.
 
@@ -15,6 +15,8 @@ Reusable **development instructions and design conventions** for future Godot 4 
 | `custom/` | User-owned override folder (`graphics/`, `audio/`); `.gdignore` keeps Godot from importing/packing it |
 | `tests/README.md` | Module, integration, manual and environment test expectations |
 | `.gitignore` | Editor-generated, local and binary artifacts ignored by default |
+| `tools/tracker.ps1`, `tools/gamedevtracker.json` | Sets up FrogBox status reporting (GameDevTracker) at a pinned release, once per game |
+| `VERSION`, `CHANGELOG.md` | Pack version; releases are tagged `vX.Y.Z` on `main` |
 
 ## Pilot this master pack
 
@@ -33,5 +35,17 @@ Reusable **development instructions and design conventions** for future Godot 4 
 - `src/<module>/`, automated tests and the minimal asset resolver are introduced when an approved game objective needs them—not prebuilt speculatively in this template.
 - The runtime override behavior (Windows/Linux, effective after restarting the game) is required in games that use replaceable assets. This documentation **does not itself implement that loader**; the first relevant implementation must test it.
 - Template updates do **not** automatically flow into existing games. Review changes case by case.
+
+### Status reporting (GameDevTracker)
+
+Once the game's Godot project exists, set up reporting once, from the game repository root (Windows PowerShell 5.1 or PowerShell 7). Use the game's **public alias**, which is what the dashboard shows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/tracker.ps1 -Name "My Game" -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/tracker.ps1 -Name "My Game"
+git add -A; git commit -m "Add FrogBox status reporting"
+```
+
+Then just start `claude` in the repository. Sessions, test and check results (guideline 11) and commission completion are reported automatically. Each machine needs the `FROGBOX_TRACKER_TOKEN` user environment variable once; without it, work continues and nothing is published. To upgrade, run `tools/tracker.ps1` again after the pin in `tools/gamedevtracker.json` moves. `-Disable` switches reporting off. The script never runs in this starter pack itself (it needs `project.godot`). Each game gets its own tracker identity, so never copy `.claude/gdt/` between games.
 
 **Operating principle:** Build what's needed. Test it. Preserve what works. Report what was discovered. Then stop.
