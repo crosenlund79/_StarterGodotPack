@@ -2,6 +2,9 @@
 
 Pack versions (`VERSION`) are independent of game versions. `main` carries the latest release; releases are tagged `vX.Y.Z`.
 
+## [1.3.2] - 2026-12-15
+- Operational rollout (M007): the README links the GameDevTracker machine setup (token per machine; none on the web). Tracker pin unchanged (`gdt-v0.2.2`).
+
 ## [1.3.1] - 2026-12-15
 - Status reporting pinned to GameDevTracker `gdt-v0.2.2`. Its `CLAUDE.md` block carries the standard Claude Code on the web startup: attach the tracker repository once, then flush. Guideline 11 and the README mention it.
 
