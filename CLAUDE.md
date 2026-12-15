@@ -16,11 +16,11 @@ The guidelines are the single authority for rules; this file only sets the mode 
 
 ## Before an approved change
 
-1. Verify repository identity and current branch; check for uncommitted work. Do not overwrite others' changes.
+1. GitHub sync check (guideline 12): repository identity, branch, uncommitted work, ahead/behind. Fast-forward only; never overwrite others' changes.
 2. Read relevant conventions in `assets/README.md` and `tests/README.md`.
 3. Restate the approved objective, boundaries and acceptance criteria from the user's message.
 4. If requirements conflict or the work is materially larger than expected, stop and ask (guideline 10).
 
 ## Implement, verify, stop
 
-Follow guidelines 1–11, then give the end-of-task report defined in the guidelines and stop.
+Follow guidelines 1–12, then give the end-of-task report defined in the guidelines and stop.

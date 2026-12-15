@@ -2,6 +2,17 @@
 
 Pack versions (`VERSION`) are independent of game versions. `main` carries the latest release; releases are tagged `vX.Y.Z`.
 
+## [1.4.0] - 2026-12-15
+- **Guideline 12, GitHub sync (mandatory, M008):**
+  - work only in a GitHub-connected clone;
+  - before the first edit, a one-line sync check;
+  - fast-forward only; stop on divergence;
+  - never overwrite local work or force-push.
+
+  Guideline 6 now also pushes completed work, and the `CLAUDE.md` checklist runs the check first. Guidelines version 1.4. Canonical text: GameDevTracker `docs/DEVELOPMENT_CONVENTION.md`.
+- Status reporting pinned to GameDevTracker `gdt-v0.2.3`: interrupted or killed test runs are recorded as `aborted`, never as failures. Games move to it by re-running `tools/tracker.ps1`.
+- README links the GameDevTracker operations handover.
+
 ## [1.3.2] - 2026-12-15
 - Operational rollout (M007): the README links the GameDevTracker machine setup (token per machine; none on the web). Tracker pin unchanged (`gdt-v0.2.2`).
 

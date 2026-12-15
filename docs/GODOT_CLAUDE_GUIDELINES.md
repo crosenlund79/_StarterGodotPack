@@ -1,6 +1,6 @@
 # Global Godot / Claude Development Guidelines
 
-**Version:** 1.3 · **Applies to:** Godot projects developed with Claude.
+**Version:** 1.4 · **Applies to:** Godot projects developed with Claude.
 
 Standing engineering rules; gameplay design remains project-specific. The user alone approves objectives, exceptions and changes to these standards. This version consolidates the original 16 rules without relaxing their intent. Keep this file the **single authoritative source** for these rules; other documents link to it instead of copying them.
 
@@ -17,7 +17,8 @@ Standing engineering rules; gameplay design remains project-specific. The user a
 ## Source control
 
 5. **Few branches; safe checkpoints.** Prefer only `main` and one active working branch (including an automatically created `claude/...` branch); **never exceed three branches** without explicit user permission. Use non-destructive Git tags such as `backup-YYYYMMDD` or `stable-vX.Y` as safety checkpoints instead of rotating backup branches. **Recommended:** before an approved merge, tag the current `main` as `backup-YYYYMMDD`, and afterwards delete the merged working branch. Merge approval does **not** include these: tag creation and branch deletion each need separate explicit approval. Never delete, rename, force-push or overwrite branches/tags without approval.
-6. **Commits and promotion.** Commit completed approved work to the authorized working branch with a concise test-results summary. Do not commit unrelated or half-finished work as the final task delivery. Never push directly to `main`, merge, or publish a release without explicit approval. Respect existing uncommitted user work.
+6. **Commits and promotion.** Commit completed approved work to the authorized working branch with a concise test-results summary, and push it (rule 12) unless the user says otherwise. Do not commit unrelated or half-finished work as the final task delivery. Never push directly to `main`, merge, or publish a release without explicit approval. Respect existing uncommitted user work.
+12. **GitHub sync (mandatory).** Work only in a clone of the game's GitHub repository; if `origin` is missing or not on GitHub, stop and ask. Before the first edit of a task run `git remote get-url origin && git fetch -q origin && git status -sb` once. Behind: `git merge --ff-only @{u}` (if Git refuses because of local changes, stop and ask). Ahead: fine. Diverged or unexpected branch: stop and ask. Never overwrite or discard local work, force-push, rewrite history or silently resolve divergence. Canonical text: GameDevTracker `docs/DEVELOPMENT_CONVENTION.md`.
 
 ## Scope and completion
 
