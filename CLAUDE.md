@@ -23,4 +23,4 @@ The guidelines are the single authority for rules; this file only sets the mode 
 
 ## Implement, verify, stop
 
-Follow guidelines 1–12, then give the end-of-task report defined in the guidelines and stop.
+Follow guidelines 1–13, then give the end-of-task report defined in the guidelines and stop.

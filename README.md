@@ -1,4 +1,4 @@
-# Godot / Claude Starter Pack — v1.4.0
+# Godot / Claude Starter Pack — v1.5.0
 
 Reusable **development instructions and design conventions** for future Godot 4 projects; this is **not a game, a functioning asset loader, or an implemented test framework**. We improve this pack with the user, ChatGPT and Claude before promoting a reviewed version to `main`.
 
@@ -11,6 +11,7 @@ Reusable **development instructions and design conventions** for future Godot 4 
 | `docs/DESIGN_WORKFLOW.md` | User / ChatGPT / Claude decision and handoff process |
 | `docs/PROJECT_BRIEF.md` | Single record for each game's design and approved current objective |
 | `docs/BACKLOG.md` | Deferred observations, never implicit authorization |
+| `docs/MILESTONES.md` | Current milestone, user-named planned milestones and history (shown in the FrogBox Dev Center) |
 | `assets/README.md` | Runtime art/audio override contract (`template_` fallbacks) |
 | `custom/` | User-owned override folder (`graphics/`, `audio/`); `.gdignore` keeps Godot from importing/packing it |
 | `tests/README.md` | Module, integration, manual and environment test expectations |

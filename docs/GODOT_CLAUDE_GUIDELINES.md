@@ -1,6 +1,6 @@
 # Global Godot / Claude Development Guidelines
 
-**Version:** 1.4 · **Applies to:** Godot projects developed with Claude.
+**Version:** 1.5 · **Applies to:** Godot projects developed with Claude.
 
 Standing engineering rules; gameplay design remains project-specific. The user alone approves objectives, exceptions and changes to these standards. This version consolidates the original 16 rules without relaxing their intent. Keep this file the **single authoritative source** for these rules; other documents link to it instead of copying them.
 
@@ -30,6 +30,8 @@ Standing engineering rules; gameplay design remains project-specific. The user a
 ## Status reporting (GameDevTracker)
 
 11. **Report results through the tracker when the game has it.** With `.claude/gdt/` in the repository, sessions and commission completion are reported automatically (see the `FrogBox GDT` block in `CLAUDE.md`). Run each real verification through the reporter, so that it records an honest result: headless tests as `bash .claude/gdt/gdt.sh run --kind test -- <test command from the project brief>`, and import or script validation as `--kind check`. Exports are `--kind build`, and only with approval (guideline 4). Never report a result for something you did not run. In Claude Code on the web, follow the block's web startup: attach the tracker repository once, then flush; don't retry if attaching isn't possible. Reporting is best-effort: if it fails, carry on. Set it up once per game with `tools/tracker.ps1` (see `README.md`).
+
+13. **Dev Center conventions (lightweight).** Keep them current during ordinary work, never as a separate task (canonical text: GameDevTracker `docs/DEVELOPMENT_CONVENTION.md`). With the tracker installed (GameDevTracker 0.2.4+), once per task after the sync check: `bash .claude/gdt/gdt.sh headline "M008 - <title>"` (id and title only; encrypted, never published in plaintext; best-effort). `docs/MILESTONES.md` records `## Current` (`### M008 - Title` with `- Status: ...`) and `## Planned` (`- M009 - Title`), listing only milestones the user has named; never invent them. Optional artwork from existing material only: `.frogbox/icon.png` (square, <= 1 MB) and `.frogbox/gameplay.jpg` (a real gameplay screenshot, <= 3 MB); never launch Godot just to capture a screenshot and never generate a "gameplay" image.
 
 ## At the end of each approved task
 

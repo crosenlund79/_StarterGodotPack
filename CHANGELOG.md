@@ -2,6 +2,11 @@
 
 Pack versions (`VERSION`) are independent of game versions. `main` carries the latest release; releases are tagged `vX.Y.Z`.
 
+## [1.5.0] - 2026-12-16
+- **Guideline 13, Dev Center conventions (M012):** commission headline at the start of each task, `docs/MILESTONES.md` with `## Current` and `## Planned` (user-named milestones only, never invented), optional artwork `.frogbox/icon.png` and `.frogbox/gameplay.jpg` from existing material. Guidelines version 1.5. Canonical text: GameDevTracker `docs/DEVELOPMENT_CONVENTION.md`.
+- New `docs/MILESTONES.md` seed.
+- Status reporting pinned to GameDevTracker `gdt-v0.2.4` (encrypted commission headline). Games move to it by re-running `tools/tracker.ps1`.
+
 ## [1.4.0] - 2026-12-15
 - **Guideline 12, GitHub sync (mandatory, M008):**
   - work only in a GitHub-connected clone;
